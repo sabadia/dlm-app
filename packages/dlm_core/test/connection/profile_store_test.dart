@@ -5,6 +5,7 @@ import 'package:dlm_core/dlm_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  memoryStoreTests();
   late Directory dir;
   late File file;
   late MemoryTokenVault vault;
@@ -86,5 +87,30 @@ void main() {
           ConnectionProfile.fromJson({'id': '', 'name': 'x', 'kind': 'local'}),
       throwsFormatException,
     );
+  });
+}
+
+void memoryStoreTests() {
+  group('MemoryProfileStore', () {
+    test('holds the local profile first and keeps what is saved', () async {
+      final store = MemoryProfileStore();
+      expect((await store.load()).single.isLocal, isTrue);
+      const remote = ConnectionProfile(
+        id: 'srv-1',
+        name: 'NAS',
+        kind: ProfileKind.remote,
+        url: 'https://nas:17171',
+      );
+      await store.save(remote, token: 'secret');
+      final all = await store.load();
+      expect(all.map((p) => p.id), ['local', 'srv-1']);
+      expect(await store.token('srv-1'), 'secret');
+      await store.save(remote.copyWith(name: 'Renamed'));
+      expect((await store.load()).last.name, 'Renamed');
+      await store.delete('srv-1');
+      expect((await store.load()).single.isLocal, isTrue);
+      expect(await store.token('srv-1'), isNull);
+      expect(() => store.delete('local'), throwsArgumentError);
+    });
   });
 }

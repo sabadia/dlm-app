@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../about/diagnostics_providers.dart';
 import '../connection/connection_controller.dart';
 import '../shell/feedback.dart';
+import 'platform_info.dart';
 import 'startup.dart';
 
 /// Whether a saved setting asked for a restart that has not happened yet.
@@ -75,7 +76,7 @@ Future<void> restartApp(BuildContext context, WidgetRef ref) async {
     final cmd = relaunchCommand(
       pid: pid,
       executable: Platform.resolvedExecutable,
-      operatingSystem: Platform.operatingSystem,
+      operatingSystem: platformInfo.operatingSystem,
     );
     await Process.start(cmd.exe, cmd.args, mode: ProcessStartMode.detached);
     await ref

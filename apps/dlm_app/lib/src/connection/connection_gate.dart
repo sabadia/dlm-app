@@ -7,7 +7,10 @@ import 'package:dlm_ui_kit/dlm_ui_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app.dart' show routerProvider;
+import '../platform/capabilities.dart';
 import '../prefs/pref_providers.dart';
+import '../web/login_screen.dart';
 import 'connection_controller.dart';
 import 'startup_splash.dart';
 
@@ -24,6 +27,20 @@ class ConnectionGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(connectionProvider);
+    ref.listen(connectionProvider, (previous, next) {
+      // The person is signed out (the session ended, the token was refused):
+      // a settings window or dialog left open would go on reading the
+      // connection that is gone. A reconnect is not that, so it keeps them.
+      if (previous is Ready &&
+          (next is LoginRequiredStatus || next is TokenRejectedStatus)) {
+        ref
+            .read(routerProvider)
+            .routerDelegate
+            .navigatorKey
+            .currentState
+            ?.popUntil((route) => route.isFirst);
+      }
+    });
     if (status is Ready) {
       // Keyed by the session: a new connection starts a new synchronisation.
       return _SyncHost(key: ObjectKey(status.session), child: child);
@@ -88,6 +105,7 @@ class _ConnectionScreen extends ConsumerWidget {
         retryLabel: l.connection_retry,
         onRetry: retry,
       ),
+      final LoginRequiredStatus login => LoginScreen(status: login),
       IncompatibleStatus() => DlmErrorState(
         title: l.connection_incompatible_title,
         message: l.connection_incompatible_message,
@@ -102,7 +120,10 @@ class _ConnectionScreen extends ConsumerWidget {
     };
     // A server that cannot be reached must not trap the app: the bundled
     // daemon is one click away.
-    final stuckOnServer = status is! Ready && !status.profile.isLocal;
+    final stuckOnServer =
+        status is! Ready &&
+        !status.profile.isLocal &&
+        ref.watch(platformCapabilitiesProvider).multiServer;
     return ColoredBox(
       color: theme.colors.window,
       child: Column(

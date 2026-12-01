@@ -4,6 +4,7 @@
 
 import 'package:dio/dio.dart';
 
+import 'web_auth/web_auth_client.dart';
 import 'auth/auth_client.dart';
 import 'browser/browser_client.dart';
 import 'capture/capture_client.dart';
@@ -23,7 +24,7 @@ import 'tasks/tasks_client.dart';
 import 'refresh/refresh_client.dart';
 import 'webhooks/webhooks_client.dart';
 
-/// dlm-server API `v0.8.1`.
+/// dlm-server API `v0.9.0`.
 ///
 /// REST API of the dlm download manager daemon.
 class RestClient {
@@ -32,8 +33,9 @@ class RestClient {
   final Dio _dio;
   final String? _baseUrl;
 
-  static String get version => '0.8.1';
+  static String get version => '0.9.0';
 
+  WebAuthClient? _webAuth;
   AuthClient? _auth;
   BrowserClient? _browser;
   CaptureClient? _capture;
@@ -52,6 +54,9 @@ class RestClient {
   TasksClient? _tasks;
   RefreshClient? _refresh;
   WebhooksClient? _webhooks;
+
+  WebAuthClient get webAuth =>
+      _webAuth ??= WebAuthClient(_dio, baseUrl: _baseUrl);
 
   AuthClient get auth => _auth ??= AuthClient(_dio, baseUrl: _baseUrl);
 

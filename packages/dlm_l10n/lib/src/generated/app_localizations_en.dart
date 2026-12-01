@@ -3955,6 +3955,174 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get banner_daemon_old_action => 'Restart the server';
+
+  @override
+  String get web_login_title => 'Sign in';
+
+  @override
+  String web_login_message(String name) {
+    return 'Sign in to $name with the username and password set for it.';
+  }
+
+  @override
+  String get web_login_username => 'Username';
+
+  @override
+  String get web_login_password => 'Password';
+
+  @override
+  String get web_login_show_password => 'Show password';
+
+  @override
+  String get web_login_hide_password => 'Hide password';
+
+  @override
+  String get web_login_submit => 'Sign in';
+
+  @override
+  String get web_login_busy => 'Signing in…';
+
+  @override
+  String get web_login_wrong => 'The username or password is wrong.';
+
+  @override
+  String get web_login_throttled =>
+      'Too many attempts. Wait a little, then try again.';
+
+  @override
+  String get web_login_session_ended => 'Your session ended. Sign in again.';
+
+  @override
+  String web_login_failed(String reason) {
+    return 'Could not sign in: $reason';
+  }
+
+  @override
+  String get web_sign_out => 'Sign out';
+
+  @override
+  String get web_download => 'Download to this computer';
+
+  @override
+  String web_download_file(String name) {
+    return 'Download $name';
+  }
+
+  @override
+  String get web_notify_blocked =>
+      'The browser blocks notifications from this site. Allow them in the browser\'s site settings.';
+
+  @override
+  String get web_access_title => 'Web access';
+
+  @override
+  String get web_access_footer =>
+      'The web UI opens on this computer without a password. To use it from other machines, set a password and let the server listen beyond this computer (Daemon page, server.allow_remote and TLS). API clients with a token are not affected.';
+
+  @override
+  String get web_access_password => 'Password';
+
+  @override
+  String get web_access_password_none =>
+      'Not set: only this computer can open the web UI';
+
+  @override
+  String get web_access_password_set =>
+      'Set: other machines can sign in to the web UI';
+
+  @override
+  String get web_access_set => 'Set password…';
+
+  @override
+  String get web_access_change => 'Change password…';
+
+  @override
+  String get web_access_remove => 'Remove password';
+
+  @override
+  String get web_access_remove_title => 'Remove the web password?';
+
+  @override
+  String get web_access_remove_message =>
+      'Other machines lose access to the web UI and every browser is signed out. API clients with a token are not affected.';
+
+  @override
+  String get web_access_remove_needs_token =>
+      'A signed-in browser cannot remove the password it protects. Use the desktop app, or run dlm web password clear.';
+
+  @override
+  String get web_access_dialog_title => 'Web password';
+
+  @override
+  String get web_access_dialog_message =>
+      'Other machines sign in to the web UI with this username and password. Use at least 10 characters.';
+
+  @override
+  String get web_access_username => 'Username';
+
+  @override
+  String get web_access_current => 'Current password';
+
+  @override
+  String get web_access_new => 'New password';
+
+  @override
+  String get web_access_repeat => 'Repeat the new password';
+
+  @override
+  String get web_access_save => 'Save';
+
+  @override
+  String get web_access_cancel => 'Cancel';
+
+  @override
+  String get web_access_mismatch => 'The two passwords are different.';
+
+  @override
+  String get web_access_short => 'Use at least 10 characters.';
+
+  @override
+  String get web_access_wrong_current => 'The current password is wrong.';
+
+  @override
+  String web_access_saved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other browsers were signed out.',
+      one: '1 other browser was signed out.',
+      zero: 'No other browser was signed in.',
+    );
+    return 'Web password saved. $_temp0';
+  }
+
+  @override
+  String get web_access_removed => 'Web password removed.';
+
+  @override
+  String get web_access_sessions => 'Signed-in browsers';
+
+  @override
+  String get web_access_sessions_none => 'No browser is signed in.';
+
+  @override
+  String get web_access_session_current => 'This browser';
+
+  @override
+  String web_access_session_signed_in(String when) {
+    return 'Signed in $when';
+  }
+
+  @override
+  String web_access_session_seen(String when) {
+    return 'last used $when';
+  }
+
+  @override
+  String get web_access_revoke => 'Sign out';
+
+  @override
+  String get web_access_revoked => 'Browser signed out.';
 }
 
 /// The translations for English (`en_XA`).
@@ -7957,4 +8125,176 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get banner_daemon_old_action => '[Réštàrt thé šérvér~~~~~~]';
+
+  @override
+  String get web_login_title => '[Šîgñ îñ~~~]';
+
+  @override
+  String web_login_message(String name) {
+    return '[Šîgñ îñ tô $name wîth thé ûšérñàmé àñd pàššwôrd šét fôr ît.~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get web_login_username => '[Ûšérñàmé~~~]';
+
+  @override
+  String get web_login_password => '[Pàššwôrd~~~]';
+
+  @override
+  String get web_login_show_password => '[Šhôw pàššwôrd~~~~]';
+
+  @override
+  String get web_login_hide_password => '[Hîdé pàššwôrd~~~~]';
+
+  @override
+  String get web_login_submit => '[Šîgñ îñ~~~]';
+
+  @override
+  String get web_login_busy => '[Šîgñîñg îñ…~~~~]';
+
+  @override
+  String get web_login_wrong =>
+      '[Thé ûšérñàmé ôr pàššwôrd îš wrôñg.~~~~~~~~~~~]';
+
+  @override
+  String get web_login_throttled =>
+      '[Tôô màñý àttémptš. Wàît à lîttlé, théñ trý àgàîñ.~~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_login_session_ended =>
+      '[Ýôûr šéššîôñ éñdéd. Šîgñ îñ àgàîñ.~~~~~~~~~~~]';
+
+  @override
+  String web_login_failed(String reason) {
+    return '[Çôûld ñôt šîgñ îñ: $reason~~~~~~~~~]';
+  }
+
+  @override
+  String get web_sign_out => '[Šîgñ ôût~~~]';
+
+  @override
+  String get web_download => '[Dôwñlôàd tô thîš çômpûtér~~~~~~~~]';
+
+  @override
+  String web_download_file(String name) {
+    return '[Dôwñlôàd $name~~~~~]';
+  }
+
+  @override
+  String get web_notify_blocked =>
+      '[Thé brôwšér blôçkš ñôtîfîçàtîôñš frôm thîš šîté. Âllôw thém îñ thé brôwšér\'š šîté šéttîñgš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_access_title => '[Wéb àççéšš~~~]';
+
+  @override
+  String get web_access_footer =>
+      '[Thé wéb ÛÎ ôpéñš ôñ thîš çômpûtér wîthôût à pàššwôrd. Tô ûšé ît frôm ôthér màçhîñéš, šét à pàššwôrd àñd lét thé šérvér lîštéñ béýôñd thîš çômpûtér (Dàémôñ pàgé, šérvér.àllôw_rémôté àñd TLŠ). ÂPÎ çlîéñtš wîth à tôkéñ àré ñôt àfféçtéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_access_password => '[Pàššwôrd~~~]';
+
+  @override
+  String get web_access_password_none =>
+      '[Ñôt šét: ôñlý thîš çômpûtér çàñ ôpéñ thé wéb ÛÎ~~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_access_password_set =>
+      '[Šét: ôthér màçhîñéš çàñ šîgñ îñ tô thé wéb ÛÎ~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_access_set => '[Šét pàššwôrd…~~~~]';
+
+  @override
+  String get web_access_change => '[Çhàñgé pàššwôrd…~~~~~]';
+
+  @override
+  String get web_access_remove => '[Rémôvé pàššwôrd~~~~~]';
+
+  @override
+  String get web_access_remove_title => '[Rémôvé thé wéb pàššwôrd?~~~~~~~~]';
+
+  @override
+  String get web_access_remove_message =>
+      '[Ôthér màçhîñéš lôšé àççéšš tô thé wéb ÛÎ àñd évérý brôwšér îš šîgñéd ôût. ÂPÎ çlîéñtš wîth à tôkéñ àré ñôt àfféçtéd.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_access_remove_needs_token =>
+      '[Â šîgñéd-îñ brôwšér çàññôt rémôvé thé pàššwôrd ît prôtéçtš. Ûšé thé déšktôp àpp, ôr rûñ dlm wéb pàššwôrd çléàr.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_access_dialog_title => '[Wéb pàššwôrd~~~~]';
+
+  @override
+  String get web_access_dialog_message =>
+      '[Ôthér màçhîñéš šîgñ îñ tô thé wéb ÛÎ wîth thîš ûšérñàmé àñd pàššwôrd. Ûšé àt léàšt 10 çhàràçtérš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get web_access_username => '[Ûšérñàmé~~~]';
+
+  @override
+  String get web_access_current => '[Çûrréñt pàššwôrd~~~~~]';
+
+  @override
+  String get web_access_new => '[Ñéw pàššwôrd~~~~]';
+
+  @override
+  String get web_access_repeat => '[Répéàt thé ñéw pàššwôrd~~~~~~~]';
+
+  @override
+  String get web_access_save => '[Šàvé~~]';
+
+  @override
+  String get web_access_cancel => '[Çàñçél~~]';
+
+  @override
+  String get web_access_mismatch =>
+      '[Thé twô pàššwôrdš àré dîfféréñt.~~~~~~~~~~]';
+
+  @override
+  String get web_access_short => '[Ûšé àt léàšt 10 çhàràçtérš.~~~~~~~~~]';
+
+  @override
+  String get web_access_wrong_current =>
+      '[Thé çûrréñt pàššwôrd îš wrôñg.~~~~~~~~~]';
+
+  @override
+  String web_access_saved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ôthér brôwšérš wéré šîgñéd ôût.',
+      one: '1 ôthér brôwšér wàš šîgñéd ôût.',
+      zero: 'Ñô ôthér brôwšér wàš šîgñéd îñ.',
+    );
+    return '[Wéb pàššwôrd šàvéd. $_temp0~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get web_access_removed => '[Wéb pàššwôrd rémôvéd.~~~~~~~]';
+
+  @override
+  String get web_access_sessions => '[Šîgñéd-îñ brôwšérš~~~~~~]';
+
+  @override
+  String get web_access_sessions_none => '[Ñô brôwšér îš šîgñéd îñ.~~~~~~~~]';
+
+  @override
+  String get web_access_session_current => '[Thîš brôwšér~~~~]';
+
+  @override
+  String web_access_session_signed_in(String when) {
+    return '[Šîgñéd îñ $when~~~~~]';
+  }
+
+  @override
+  String web_access_session_seen(String when) {
+    return '[làšt ûšéd $when~~~~~]';
+  }
+
+  @override
+  String get web_access_revoke => '[Šîgñ ôût~~~]';
+
+  @override
+  String get web_access_revoked => '[Brôwšér šîgñéd ôût.~~~~~~]';
 }

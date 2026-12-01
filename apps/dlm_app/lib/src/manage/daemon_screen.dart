@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../connection/connection_controller.dart';
+import '../platform/capabilities.dart';
 import '../settings/settings_form.dart' show humaniseSetting, isDuration;
 import '../shell/feedback.dart';
 import 'config_draft.dart';
@@ -192,6 +193,7 @@ class _DaemonScreenState extends ConsumerState<DaemonScreen> {
       groups.putIfAbsent(e.key.split('.').first, () => []).add(e);
     }
     final gap = theme.metrics.spacing.lg;
+    final caps = ref.watch(platformCapabilitiesProvider);
     final caption = theme.typography.caption.copyWith(
       color: theme.colors.textSecondary,
     );
@@ -302,10 +304,14 @@ class _DaemonScreenState extends ConsumerState<DaemonScreen> {
                       .logs(level: level, q: q),
                 ),
               ),
-              SizedBox(height: gap),
-              const EngineGroup(),
-              SizedBox(height: gap),
-              const ServersGroup(),
+              if (caps.managesDaemon) ...[
+                SizedBox(height: gap),
+                const EngineGroup(),
+              ],
+              if (caps.multiServer) ...[
+                SizedBox(height: gap),
+                const ServersGroup(),
+              ],
             ],
           ),
         ),

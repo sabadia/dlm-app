@@ -2,7 +2,10 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, unused_import, invalid_annotation_target, unnecessary_import
 
+import 'dart:convert';
 import 'dart:io';
+
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -295,6 +298,20 @@ abstract class TasksClient {
   Future<Task> updateTask({
     @Path('id') required String id,
     @Body() required UpdateTaskBody body,
+  });
+
+  /// Download a finished file.
+  ///
+  /// Streams a file of a completed task to the client, with Range support so an interrupted download can resume. A task that is one file needs no file index; a task that is a folder (a torrent) needs the index of the file wanted, or has exactly one. The answer is always an attachment of type application/octet-stream, so a browser saves it and never renders it. 409 task.not_completed while the task is not done; 404 task.file_missing when the file was moved or deleted; 422 task.file_required or task.unknown_file. Not available to a browser-extension token.
+  ///
+  /// [id] - Task ID.
+  ///
+  /// [file] - Index of the file to download, for a task that is a folder of files (-1: not given, for a task that is one file).
+  @GET('/v1/tasks/{id}/content')
+  @DioResponseType(ResponseType.stream)
+  Stream<String> downloadTaskFile({
+    @Path('id') required String id,
+    @Query('file') int? file = -1,
   });
 
   /// Choose the files of a task.

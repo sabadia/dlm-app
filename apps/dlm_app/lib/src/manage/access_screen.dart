@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import '../connection/connection_controller.dart';
 import '../pairing/pairing_dialog.dart';
 import '../shell/feedback.dart';
+import 'web_access_group.dart';
 
 /// Who the app's token says it is.
 final whoamiProvider = FutureProvider.autoDispose<WhoAmI>(
@@ -209,6 +210,8 @@ class _AccessScreenState extends ConsumerState<AccessScreen> {
               ),
           ],
         ),
+        gap,
+        const WebAccessGroup(),
         gap,
         Text(l.ac_tokens, style: theme.typography.subtitle),
         Text(

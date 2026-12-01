@@ -6594,6 +6594,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restart the server'**
   String get banner_daemon_old_action;
+
+  /// No description provided for @web_login_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get web_login_title;
+
+  /// No description provided for @web_login_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to {name} with the username and password set for it.'**
+  String web_login_message(String name);
+
+  /// No description provided for @web_login_username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get web_login_username;
+
+  /// No description provided for @web_login_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get web_login_password;
+
+  /// No description provided for @web_login_show_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get web_login_show_password;
+
+  /// No description provided for @web_login_hide_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get web_login_hide_password;
+
+  /// No description provided for @web_login_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get web_login_submit;
+
+  /// No description provided for @web_login_busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get web_login_busy;
+
+  /// No description provided for @web_login_wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The username or password is wrong.'**
+  String get web_login_wrong;
+
+  /// No description provided for @web_login_throttled.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a little, then try again.'**
+  String get web_login_throttled;
+
+  /// No description provided for @web_login_session_ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Sign in again.'**
+  String get web_login_session_ended;
+
+  /// No description provided for @web_login_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in: {reason}'**
+  String web_login_failed(String reason);
+
+  /// No description provided for @web_sign_out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get web_sign_out;
+
+  /// No description provided for @web_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download to this computer'**
+  String get web_download;
+
+  /// No description provided for @web_download_file.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {name}'**
+  String web_download_file(String name);
+
+  /// No description provided for @web_notify_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser blocks notifications from this site. Allow them in the browser\'s site settings.'**
+  String get web_notify_blocked;
+
+  /// No description provided for @web_access_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Web access'**
+  String get web_access_title;
+
+  /// No description provided for @web_access_footer.
+  ///
+  /// In en, this message translates to:
+  /// **'The web UI opens on this computer without a password. To use it from other machines, set a password and let the server listen beyond this computer (Daemon page, server.allow_remote and TLS). API clients with a token are not affected.'**
+  String get web_access_footer;
+
+  /// No description provided for @web_access_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get web_access_password;
+
+  /// No description provided for @web_access_password_none.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set: only this computer can open the web UI'**
+  String get web_access_password_none;
+
+  /// No description provided for @web_access_password_set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set: other machines can sign in to the web UI'**
+  String get web_access_password_set;
+
+  /// No description provided for @web_access_set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set password…'**
+  String get web_access_set;
+
+  /// No description provided for @web_access_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password…'**
+  String get web_access_change;
+
+  /// No description provided for @web_access_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove password'**
+  String get web_access_remove;
+
+  /// No description provided for @web_access_remove_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the web password?'**
+  String get web_access_remove_title;
+
+  /// No description provided for @web_access_remove_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Other machines lose access to the web UI and every browser is signed out. API clients with a token are not affected.'**
+  String get web_access_remove_message;
+
+  /// No description provided for @web_access_remove_needs_token.
+  ///
+  /// In en, this message translates to:
+  /// **'A signed-in browser cannot remove the password it protects. Use the desktop app, or run dlm web password clear.'**
+  String get web_access_remove_needs_token;
+
+  /// No description provided for @web_access_dialog_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Web password'**
+  String get web_access_dialog_title;
+
+  /// No description provided for @web_access_dialog_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Other machines sign in to the web UI with this username and password. Use at least 10 characters.'**
+  String get web_access_dialog_message;
+
+  /// No description provided for @web_access_username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get web_access_username;
+
+  /// No description provided for @web_access_current.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get web_access_current;
+
+  /// No description provided for @web_access_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get web_access_new;
+
+  /// No description provided for @web_access_repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the new password'**
+  String get web_access_repeat;
+
+  /// No description provided for @web_access_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get web_access_save;
+
+  /// No description provided for @web_access_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get web_access_cancel;
+
+  /// No description provided for @web_access_mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are different.'**
+  String get web_access_mismatch;
+
+  /// No description provided for @web_access_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 10 characters.'**
+  String get web_access_short;
+
+  /// No description provided for @web_access_wrong_current.
+  ///
+  /// In en, this message translates to:
+  /// **'The current password is wrong.'**
+  String get web_access_wrong_current;
+
+  /// No description provided for @web_access_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Web password saved. {count, plural, =0{No other browser was signed in.} =1{1 other browser was signed out.} other{{count} other browsers were signed out.}}'**
+  String web_access_saved(int count);
+
+  /// No description provided for @web_access_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Web password removed.'**
+  String get web_access_removed;
+
+  /// No description provided for @web_access_sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed-in browsers'**
+  String get web_access_sessions;
+
+  /// No description provided for @web_access_sessions_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No browser is signed in.'**
+  String get web_access_sessions_none;
+
+  /// No description provided for @web_access_session_current.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser'**
+  String get web_access_session_current;
+
+  /// No description provided for @web_access_session_signed_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in {when}'**
+  String web_access_session_signed_in(String when);
+
+  /// No description provided for @web_access_session_seen.
+  ///
+  /// In en, this message translates to:
+  /// **'last used {when}'**
+  String web_access_session_seen(String when);
+
+  /// No description provided for @web_access_revoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get web_access_revoke;
+
+  /// No description provided for @web_access_revoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser signed out.'**
+  String get web_access_revoked;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../format/dlm_format.dart';
+import '../platform/capabilities.dart';
+import '../platform/file_downloader.dart';
 import '../shell/feedback.dart';
 
 /// The files of a download as a folder tree. It shows which files are
@@ -70,6 +72,14 @@ class _FilesTabState extends ConsumerState<FilesTab> {
       sizes: context.bytes,
       picked: _picked,
       onToggle: _toggle,
+      // A finished download can be saved to the machine the browser is on.
+      onDownload:
+          kind == TaskStatus.completed &&
+              ref.watch(platformCapabilitiesProvider).browserDownload
+          ? (index) => ref
+                .read(fileDownloaderProvider)
+                .save(taskContentPath(widget.id, file: index))
+          : null,
     );
     _expanded ??= {for (final id in _folderIds(roots)) id};
     final selected = files.where((f) => f.selected).length;
@@ -157,6 +167,7 @@ List<DlmTreeNode> buildFileTree(
   required String? Function(int bytes) sizes,
   Set<int>? picked,
   void Function(Iterable<int> indexes, bool on)? onToggle,
+  void Function(int index)? onDownload,
 }) {
   final root = _Folder('');
   for (final f in files) {
@@ -171,7 +182,7 @@ List<DlmTreeNode> buildFileTree(
     }
     dir.files.add((parts.last, f));
   }
-  return root.nodes(l, picked, onToggle, sizes);
+  return root.nodes(l, picked, onToggle, sizes, onDownload);
 }
 
 class _Folder {
@@ -195,6 +206,7 @@ class _Folder {
     Set<int>? picked,
     void Function(Iterable<int> indexes, bool on)? onToggle,
     String? Function(int bytes) sizes,
+    void Function(int index)? onDownload,
   ) => [
     for (final e in folders.entries)
       DlmTreeNode(
@@ -204,7 +216,7 @@ class _Folder {
             ? const DlmIcon(DlmIconName.folder)
             : _folderBox(e.value, e.key, picked, onToggle!),
         trailing: Text(sizes(e.value.total) ?? ''),
-        children: e.value.nodes(l, picked, onToggle, sizes),
+        children: e.value.nodes(l, picked, onToggle, sizes, onDownload),
       ),
     for (final (name, f) in files)
       DlmTreeNode(
@@ -222,7 +234,20 @@ class _Folder {
                 onChanged: (v) =>
                     onToggle!([f.index], v == DlmCheckState.checked),
               ),
-        trailing: Text(sizes(f.size) ?? ''),
+        trailing: onDownload == null || !f.selected
+            ? Text(sizes(f.size) ?? '')
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(sizes(f.size) ?? ''),
+                  DlmIconButton(
+                    icon: const DlmIcon(DlmIconName.download),
+                    semanticLabel: l.web_download_file(name),
+                    size: DlmControlSize.small,
+                    onPressed: () => onDownload(f.index),
+                  ),
+                ],
+              ),
       ),
   ];
 

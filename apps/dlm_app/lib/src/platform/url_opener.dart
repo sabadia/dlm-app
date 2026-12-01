@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'platform_info.dart';
+
 /// Opens a web page in the system's browser.
 abstract interface class UrlOpener {
   /// Opens [url]. Returns false, and opens nothing, unless it is an `http` or
@@ -33,7 +35,7 @@ class ProcessUrlOpener implements UrlOpener {
       return false;
     }
     final address = uri.toString();
-    await switch (os ?? Platform.operatingSystem) {
+    await switch (os ?? platformInfo.operatingSystem) {
       'macos' => _run('open', [address]),
       'windows' => _run('explorer', [address]),
       _ => _run('xdg-open', [address]),

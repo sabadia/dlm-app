@@ -65,6 +65,10 @@ void main() {
     final h = await pumpApp(
       tester,
       overrides: [
+        // Whether Homebrew owns the install is read from the machine the test
+        // runs on (a developer's own cask included); this test is about the
+        // other case.
+        homebrewInstallProvider.overrideWithValue(false),
         releaseSourceProvider.overrideWithValue(
           () async => const [beta, stable],
         ),

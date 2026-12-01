@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 
 import 'package:dlm_core/dlm_core.dart';
 import 'package:dlm_l10n/dlm_l10n.dart';
@@ -9,6 +8,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../connection/connection_controller.dart';
+import '../platform/capabilities.dart';
+import '../platform/platform_info.dart';
 import '../shell/feedback.dart';
 import 'diagnostics_providers.dart';
 import 'licences_dialog.dart';
@@ -31,7 +32,7 @@ class AboutScreen extends ConsumerWidget {
         redactor: ref.read(redactorProvider),
         appVersion: appVersion,
         operatingSystem:
-            '${Platform.operatingSystem} ${Platform.operatingSystemVersion}',
+            '${platformInfo.operatingSystem} ${platformInfo.operatingSystemVersion}',
         profiles: await ref.read(profileStoreProvider).load(),
         logger: ref.read(appLoggerProvider),
         locale: locale,
@@ -91,7 +92,7 @@ class AboutScreen extends ConsumerWidget {
             DlmFormRow(
               label: l.ab_system,
               control: _Value(
-                '${Platform.operatingSystem} ${Platform.operatingSystemVersion}',
+                '${platformInfo.operatingSystem} ${platformInfo.operatingSystemVersion}',
               ),
             ),
           ],
@@ -139,8 +140,10 @@ class AboutScreen extends ConsumerWidget {
             ),
           ],
         ),
-        gap,
-        const UpdateSection(),
+        if (ref.watch(platformCapabilitiesProvider).selfUpdate) ...[
+          gap,
+          const UpdateSection(),
+        ],
         gap,
         DlmFormGroup(
           title: l.ab_licences,

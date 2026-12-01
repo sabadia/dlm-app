@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:dlm_l10n/dlm_l10n.dart';
 import 'package:dlm_platform/dlm_platform.dart';
@@ -8,13 +7,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../connection/connection_controller.dart';
+import '../platform/platform_info.dart';
 import '../shell/feedback.dart';
 
 /// The server builds this app downloaded (and downloads on request). Tests
 /// substitute their own.
 final daemonEnginesProvider = Provider<DaemonEngines>(
   (ref) => DaemonEngines(
-    '${AppDirs.resolve().root}${Platform.pathSeparator}engines',
+    '${AppDirs.resolve().root}${platformInfo.pathSeparator}engines',
   ),
 );
 

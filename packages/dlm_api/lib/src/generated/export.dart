@@ -3,6 +3,7 @@
 // ignore_for_file: type=lint, unused_import, invalid_annotation_target, unnecessary_import
 
 // Clients
+export 'web_auth/web_auth_client.dart';
 export 'auth/auth_client.dart';
 export 'browser/browser_client.dart';
 export 'capture/capture_client.dart';
@@ -80,6 +81,8 @@ export 'models/limits_changed_data.dart';
 export 'models/limits_changed_event.dart';
 export 'models/limits_view.dart';
 export 'models/log_list.dart';
+export 'models/login_body.dart';
+export 'models/login_result.dart';
 export 'models/media_candidate_body.dart';
 export 'models/move_task_body.dart';
 export 'models/move_tasks_body.dart';
@@ -138,6 +141,8 @@ export 'models/schema.dart';
 export 'models/scope_limits.dart';
 export 'models/segment.dart';
 export 'models/segment_list.dart';
+export 'models/session_info.dart';
+export 'models/set_password_body.dart';
 export 'models/set_task_files_body.dart';
 export 'models/settings.dart';
 export 'models/settings_updated_event.dart';
@@ -185,6 +190,9 @@ export 'models/update_task_source_body.dart';
 export 'models/update_tasks_body.dart';
 export 'models/update_webhook_body.dart';
 export 'models/view.dart';
+export 'models/web_password_state.dart';
+export 'models/web_session.dart';
+export 'models/web_session_list.dart';
 export 'models/webhook.dart';
 export 'models/webhook_deliveries.dart';
 export 'models/webhook_list.dart';
@@ -241,6 +249,7 @@ export 'models/quota_reset_event_type.dart';
 export 'models/resource_changed_data_kind.dart';
 export 'models/resource_changed_data_op.dart';
 export 'models/resource_changed_event_type.dart';
+export 'models/session_info_method.dart';
 export 'models/settings_updated_event_type.dart';
 export 'models/source_input_resolver_kind.dart';
 export 'models/source_input_stream_kind.dart';

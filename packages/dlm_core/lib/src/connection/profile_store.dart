@@ -92,3 +92,43 @@ class ProfileStore {
     await tmp.rename(file.path);
   }
 }
+
+/// A [ProfileStore] that keeps its profiles in memory, for the web app (one
+/// fixed server, nothing to save) and for tests.
+class MemoryProfileStore extends ProfileStore {
+  /// Creates a store holding only the local profile.
+  MemoryProfileStore({TokenVault? vault})
+    : super(file: File(''), vault: vault ?? MemoryTokenVault());
+
+  final _profiles = <ConnectionProfile>[];
+
+  @override
+  Future<List<ConnectionProfile>> load() async => [
+    const ConnectionProfile.local(),
+    ..._profiles.where((p) => !p.isLocal),
+  ];
+
+  @override
+  Future<void> save(ConnectionProfile profile, {String? token}) async {
+    _profiles
+      ..removeWhere((p) => p.id == profile.id)
+      ..add(profile);
+    if (token != null) await vault.write(profile.id, token);
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    if (id == ConnectionProfile.localId) {
+      throw ArgumentError.value(
+        id,
+        'id',
+        'the local profile cannot be deleted',
+      );
+    }
+    _profiles.removeWhere((p) => p.id == id);
+    await vault.delete(id);
+  }
+
+  @override
+  Future<String?> token(String id) => vault.read(id);
+}

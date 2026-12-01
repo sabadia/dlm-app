@@ -40,3 +40,4 @@ export 'src/tasks/task_log.dart';
 export 'src/tasks/task_repository.dart';
 export 'src/tasks/task_status.dart';
 export 'src/tasks/task_store.dart';
+export 'src/tasks/web_access_repository.dart';

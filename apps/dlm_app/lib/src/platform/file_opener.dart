@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'platform_info.dart';
+
 /// Opens a downloaded file, or its folder, in the system's own program.
 abstract interface class FileOpener {
   /// Opens [path] with the program the system chose for it.
@@ -24,7 +26,7 @@ class ProcessFileOpener implements FileOpener {
   /// `macos`, `windows` or `linux`; the running system by default.
   final String? os;
 
-  String get _os => os ?? Platform.operatingSystem;
+  String get _os => os ?? platformInfo.operatingSystem;
 
   @override
   Future<void> open(String path) async {

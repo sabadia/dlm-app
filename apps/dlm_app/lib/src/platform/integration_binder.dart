@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:ui' show AppExitResponse;
 
 import 'package:dlm_api/dlm_api.dart';
@@ -20,7 +19,9 @@ import '../prefs/pref_providers.dart';
 import '../queues/queue_countdown.dart';
 import '../refresh/link_requests.dart';
 import '../shell/shell_state.dart';
+import 'capabilities.dart';
 import 'file_opener.dart';
+import 'platform_info.dart';
 import 'startup.dart';
 import 'url_opener.dart';
 
@@ -95,7 +96,7 @@ String? taskFilePath(Task task) {
   final dir = task.dir;
   final name = task.name ?? task.resource?.name;
   if (dir == null || dir.isEmpty || name == null || name.isEmpty) return null;
-  final sep = Platform.pathSeparator;
+  final sep = platformInfo.pathSeparator;
   return dir.endsWith(sep) || dir.endsWith('/') ? '$dir$name' : '$dir$sep$name';
 }
 
@@ -224,10 +225,12 @@ class _IntegrationBinderState extends ConsumerState<IntegrationBinder> {
     await notifier.init(categories: notificationCategories(l));
     // The daemon is not connected yet at this point; a failure here must not
     // keep a login launch from starting hidden.
-    try {
-      await _syncTray();
-    } on Object catch (e) {
-      ref.read(appLoggerProvider).warning('tray could not be set up yet: $e');
+    if (ref.read(platformCapabilitiesProvider).hasTray) {
+      try {
+        await _syncTray();
+      } on Object catch (e) {
+        ref.read(appLoggerProvider).warning('tray could not be set up yet: $e');
+      }
     }
     if (ref.read(startedAtLoginProvider) &&
         ref.read(startMinimisedProvider) &&
@@ -270,7 +273,7 @@ class _IntegrationBinderState extends ConsumerState<IntegrationBinder> {
           );
     // The speed sits beside the icon on macOS. Other desktops keep it in the
     // tooltip: the title stays null, so a speed change must still be noticed.
-    final title = Platform.isMacOS ? text : null;
+    final title = platformInfo.isMacOS ? text : null;
     final tooltip = text ?? l.tray_tooltip;
     final menu = _menu(l);
     // Running in the background is the preference, not the icon: the window is
@@ -278,7 +281,7 @@ class _IntegrationBinderState extends ConsumerState<IntegrationBinder> {
     // closing it never quits by accident. (macOS can always bring the window
     // back from the Dock; elsewhere only the icon can.)
     await window.holdClose(
-      hold: enabled && (tray.supported || Platform.isMacOS),
+      hold: enabled && (tray.supported || platformInfo.isMacOS),
     );
     if (!enabled || !tray.supported) {
       if (tray.visible) await tray.hide();
@@ -309,7 +312,8 @@ class _IntegrationBinderState extends ConsumerState<IntegrationBinder> {
     final window = ref.read(windowControlProvider);
     // Closing the window closes the window only: downloads go on and the icon
     // stays. Without a way to bring the window back, closing quits instead.
-    if (ref.read(trayEnabledProvider) && (tray.visible || Platform.isMacOS)) {
+    if (ref.read(trayEnabledProvider) &&
+        (tray.visible || platformInfo.isMacOS)) {
       await window.hide();
       return;
     }

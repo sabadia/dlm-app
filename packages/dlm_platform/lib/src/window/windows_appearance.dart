@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:ui' show Brightness, Color;
 
-import 'package:win32_registry/win32_registry.dart';
-
 import 'system_appearance.dart';
+import 'windows_registry_stub.dart'
+    if (dart.library.ffi) 'windows_registry.dart';
+
+export 'windows_registry_stub.dart'
+    if (dart.library.ffi) 'windows_registry.dart';
 
 /// Reads values of the current user's registry, behind an interface so the
 /// reader is tested without Windows.
@@ -13,35 +16,6 @@ abstract interface class UserRegistry {
 
   /// The string at [path] named [name], or null.
   String? readString(String path, String name);
-}
-
-/// [UserRegistry] over the Windows registry (HKCU).
-class Win32UserRegistry implements UserRegistry {
-  /// Creates the registry access.
-  const Win32UserRegistry();
-
-  T? _with<T>(String path, T? Function(RegistryKey key) read) {
-    RegistryKey? root;
-    RegistryKey? key;
-    try {
-      root = RegistryKey.openCurrentUser();
-      key = root.open(path);
-      return read(key);
-    } on Object {
-      // A missing key or value simply means the setting is not present.
-      return null;
-    } finally {
-      key?.close();
-      root?.close();
-    }
-  }
-
-  @override
-  int? readInt(String path, String name) => _with(path, (k) => k.getInt(name));
-
-  @override
-  String? readString(String path, String name) =>
-      _with(path, (k) => k.getString(name));
 }
 
 /// Reads the accent colour, colour scheme, transparency, high-contrast and

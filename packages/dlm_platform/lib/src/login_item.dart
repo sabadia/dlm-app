@@ -1,8 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:win32_registry/win32_registry.dart';
 import 'package:xdg_desktop_portal/xdg_desktop_portal.dart';
+
+import 'login_item_win32_stub.dart'
+    if (dart.library.ffi) 'login_item_win32.dart';
+
+export 'login_item_win32_stub.dart'
+    if (dart.library.ffi) 'login_item_win32.dart';
 
 /// The argument a login item starts the app with. The plan names it
 /// `--minimised`: the app was started by the system and may keep its window
@@ -176,59 +181,6 @@ abstract interface class RunKey {
 
   /// Removes [name]; no error when it is not there.
   void delete(String name);
-}
-
-/// [RunKey] over the registry (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`).
-class Win32RunKey implements RunKey {
-  /// Creates the access.
-  const Win32RunKey();
-
-  static const _path = r'Software\Microsoft\Windows\CurrentVersion\Run';
-
-  T _with<T>(T Function(RegistryKey key) body) {
-    final root = RegistryKey.openCurrentUser(RegistryAccess.readWrite);
-    RegistryKey? key;
-    try {
-      key = root.create(_path);
-      return body(key);
-    } on Object catch (e) {
-      // Every failure of the registry API is a refusal of the system.
-      throw LoginItemException(e.toString());
-    } finally {
-      key?.close();
-      root.close();
-    }
-  }
-
-  @override
-  String? read(String name) {
-    try {
-      return _with((k) => k.getString(name));
-    } on LoginItemException {
-      return null;
-    }
-  }
-
-  @override
-  void write(String name, String command) =>
-      _with((k) => k.setValue(name, RegistryValue.string(command)));
-
-  @override
-  void delete(String name) {
-    final key = RegistryKey.openCurrentUser(RegistryAccess.readWrite);
-    RegistryKey? run;
-    try {
-      run = key.open(
-        _path,
-        config: const RegistryOpenConfig(access: RegistryAccess.readWrite),
-      )..removeValue(name);
-    } on Object {
-      // A missing key or value: nothing to remove.
-    } finally {
-      run?.close();
-      key.close();
-    }
-  }
 }
 
 /// Windows: a value in the user's `Run` key.
