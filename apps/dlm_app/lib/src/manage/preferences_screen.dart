@@ -7,6 +7,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../connection/connection_controller.dart';
+import '../platform/capabilities.dart';
+import '../platform/notification_permission.dart';
 import '../platform/startup.dart';
 import '../prefs/pref_providers.dart';
 import '../shell/feedback.dart';
@@ -69,39 +71,49 @@ class PreferencesScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final tray = ref.watch(trayEnabledProvider);
     final notify = ref.watch(notifyOnFinishProvider);
+    final caps = ref.watch(platformCapabilitiesProvider);
     return DlmFormGroup(
       title: l.pref_notifications,
       children: [
-        DlmFormRow(
-          label: l.pref_tray,
-          description: l.pref_tray_desc,
-          control: DlmSwitch(
-            value: tray,
-            semanticLabel: l.pref_tray,
-            onChanged: (v) =>
-                unawaited(ref.read(trayEnabledProvider.notifier).set(v)),
+        if (caps.hasTray)
+          DlmFormRow(
+            label: l.pref_tray,
+            description: l.pref_tray_desc,
+            control: DlmSwitch(
+              value: tray,
+              semanticLabel: l.pref_tray,
+              onChanged: (v) =>
+                  unawaited(ref.read(trayEnabledProvider.notifier).set(v)),
+            ),
           ),
-        ),
         DlmFormRow(
           label: l.pref_notify,
-          description: l.pref_notify_desc,
+          description: ref.watch(notificationPermissionProvider).denied
+              ? l.web_notify_blocked
+              : l.pref_notify_desc,
           control: DlmSwitch(
             value: notify,
             semanticLabel: l.pref_notify,
-            onChanged: (v) =>
-                unawaited(ref.read(notifyOnFinishProvider.notifier).set(v)),
+            onChanged: (v) {
+              // A browser only lets a click ask for permission.
+              if (v) {
+                unawaited(ref.read(notificationPermissionProvider).request());
+              }
+              unawaited(ref.read(notifyOnFinishProvider.notifier).set(v));
+            },
           ),
         ),
-        DlmFormRow(
-          label: l.pref_clipboard,
-          description: l.pref_clipboard_desc,
-          control: DlmSwitch(
-            value: ref.watch(clipboardWatchProvider),
-            semanticLabel: l.pref_clipboard,
-            onChanged: (v) =>
-                unawaited(ref.read(clipboardWatchProvider.notifier).set(v)),
+        if (caps.clipboardWatch)
+          DlmFormRow(
+            label: l.pref_clipboard,
+            description: l.pref_clipboard_desc,
+            control: DlmSwitch(
+              value: ref.watch(clipboardWatchProvider),
+              semanticLabel: l.pref_clipboard,
+              onChanged: (v) =>
+                  unawaited(ref.read(clipboardWatchProvider.notifier).set(v)),
+            ),
           ),
-        ),
       ],
     );
   }
@@ -301,8 +313,10 @@ class PreferencesScreen extends ConsumerWidget {
           ],
         ),
         gap,
-        _startupGroup(context, ref),
-        gap,
+        if (ref.watch(platformCapabilitiesProvider).launchAtLogin) ...[
+          _startupGroup(context, ref),
+          gap,
+        ],
         _presenceGroup(context, ref),
         gap,
         DlmFormGroup(
@@ -352,17 +366,19 @@ class PreferencesScreen extends ConsumerWidget {
           title: l.pref_shortcuts,
           children: const [ShortcutEditor()],
         ),
-        gap,
-        DlmFormGroup(
-          title: l.pref_global,
-          footer: ref.watch(globalHotkeysProvider).supported
-              ? l.pref_global_desc
-              : l.pref_global_unsupported,
-          children: [
-            if (ref.watch(globalHotkeysProvider).supported)
-              const ShortcutEditor(ids: globalShortcutIds, clearable: true),
-          ],
-        ),
+        if (ref.watch(platformCapabilitiesProvider).globalHotkeys) ...[
+          gap,
+          DlmFormGroup(
+            title: l.pref_global,
+            footer: ref.watch(globalHotkeysProvider).supported
+                ? l.pref_global_desc
+                : l.pref_global_unsupported,
+            children: [
+              if (ref.watch(globalHotkeysProvider).supported)
+                const ShortcutEditor(ids: globalShortcutIds, clearable: true),
+            ],
+          ),
+        ],
         gap,
         DlmFormGroup(
           title: l.pref_confirmations,

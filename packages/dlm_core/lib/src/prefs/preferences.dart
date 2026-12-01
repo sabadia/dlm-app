@@ -54,7 +54,16 @@ Pref<E> enumPref<E extends Enum>(String key, List<E> values, E fallback) =>
 /// *newer* version is copied to `<file>.from-v<N>` before anything is saved,
 /// so a downgrade cannot destroy settings.
 class PreferencesStore {
-  PreferencesStore._(this._file, this._values, this._version);
+  PreferencesStore._(this._persist, this._values, this._version);
+
+  /// A store that keeps its values wherever [save] puts them, given the whole
+  /// document as JSON: the web app writes it to the browser's local storage.
+  /// [values] are what was stored before (or empty).
+  factory PreferencesStore.withStorage({
+    required Map<String, Object?> values,
+    required Future<void> Function(String json) save,
+    int version = 1,
+  }) => PreferencesStore._(save, Map.of(values), version);
 
   /// Opens (and migrates) the file; a missing file is an empty store.
   static Future<PreferencesStore> open(
@@ -90,12 +99,21 @@ class PreferencesStore {
     for (var v = version; v < current; v++) {
       values = migrations[v - 1](Map.of(values));
     }
-    final store = PreferencesStore._(file, values, current);
+    final store = PreferencesStore._(
+      (json) async {
+        await file.parent.create(recursive: true);
+        final tmp = File('${file.path}.tmp');
+        await tmp.writeAsString(json, flush: true);
+        await tmp.rename(file.path);
+      },
+      values,
+      current,
+    );
     if (version != current && version < current) await store._save();
     return store;
   }
 
-  final File _file;
+  final Future<void> Function(String json) _persist;
   final Map<String, Object?> _values;
   final int _version;
   final _changes = StreamController<String>.broadcast(sync: true);
@@ -165,15 +183,13 @@ class PreferencesStore {
   Future<void> _save() {
     // One write at a time, each writing the latest state: concurrent set()
     // calls never interleave or lose each other.
-    return _writing = _writing.onError<Object>((_, _) {}).then((_) async {
-      await _file.parent.create(recursive: true);
-      final tmp = File('${_file.path}.tmp');
-      await tmp.writeAsString(
-        const JsonEncoder.withIndent('  ')
-            .convert({'version': _version, 'values': _values}),
-        flush: true,
-      );
-      await tmp.rename(_file.path);
-    });
+    return _writing = _writing
+        .onError<Object>((_, _) {})
+        .then(
+          (_) => _persist(
+            const JsonEncoder.withIndent('  ')
+                .convert({'version': _version, 'values': _values}),
+          ),
+        );
   }
 }

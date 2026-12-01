@@ -39,6 +39,25 @@ dlm daemon. The daemon's own model lives in `sabadia/dlm-server`.
 | Supply chain | Licences checked against an allow list, SBOM per build, versions pinned by the lock file, the daemon fetched with a checksum check | CI jobs, `tools/fetch_daemon.sh` |
 | Outdated or unreachable daemon | Version compatibility is checked and shown; a daemon of another version is replaced | `compatibility_test.dart` |
 
+## The web app
+
+The web app (ADR-004) is this app in a browser, served by the daemon it talks to. What changes:
+
+| Threat | Answer | Evidence |
+|---|---|---|
+| A credential stolen from the page | There is none to steal: the browser holds an `HttpOnly`, `SameSite=Strict` session cookie the page's script cannot read; no token is in the page or in `localStorage` (preferences only) | `test_web` "opens straight in…", daemon `web_auth_test.go` |
+| A script injected into the page | The page's Content-Security-Policy allows scripts and connections to its own origin only (and WebAssembly); nothing is fetched from a CDN, fonts included; the page cannot be framed | `test_web` asserts no request leaves the daemon's origin, and the headers |
+| A downloaded file run in the app's origin | `GET /v1/tasks/{id}/content` is always an `application/octet-stream` attachment with `nosniff` and `Content-Security-Policy: sandbox`, so a downloaded `.html` or `.svg` is saved, never shown | daemon `task_content_test.go` |
+| Another site makes the browser act | The cookie is `SameSite=Strict` and the daemon refuses cross-site requests that carry it | daemon `TestCookieRequestFromAnotherSiteIsRefused` |
+| Guessing the password | Five wrong sign-ins from an address start an exponential wait (429); the app says to wait | `web_ui_test.dart`, daemon `TestLoginIsThrottledPerAddress` |
+| Another machine reaching an open daemon | Without a password the UI is shown to this machine only (a loopback peer, a loopback `Host`, no proxy headers); other machines get a page saying how to set one. A bearer token works either way | `test_web` "another machine gets no UI…" |
+| A session that outlives its welcome | It ends after 7 days unused, 30 days at most; setting a password ends every other session; a signed-out or ended session closes open dialogs and shows the sign-in | `web_connection_test.dart`, `ConnectionGate` |
+| Removing the protection from inside it | A browser session cannot remove the password, and must give the current one to change it | daemon `TestClearPasswordNeedsAToken` |
+
+Accepted: a daemon behind a reverse proxy on the same machine that sends no forwarding headers still
+looks local to the daemon, so a password should be set before one is put in front. Text outside the
+bundled fonts shows as empty boxes in the browser (no CDN).
+
 ## Open or accepted
 
 - **Remote profiles have no editor in the app yet.** The model and the pinned client exist, and a

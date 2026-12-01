@@ -13,7 +13,7 @@ Decisions made with the user:
 | Repo | New public repo **`sabadia/dlm-app`** (Apache-2.0) with its own GitHub Project board; backend enablers tracked in `sabadia/dlm-server` as **Phase 13** |
 | Native look | One UI kit (`dlm_ui_kit`) + **four full skins**: macOS glass, Windows Fluent, GNOME Adwaita, KDE Breeze. Feature code never touches skin details. Staged: macOS → Windows → GNOME ship first, KDE follows before beta |
 | Daemon | App **bundles and manages** the `dlm` binary (sidecar, random loopback port, tray-resident) **and** can connect to remote daemons (profile switcher, TLS pinning) |
-| Scope | **Desktop only**: macOS 13+, Windows 10 22H2+/11, Linux (GNOME 45+, KDE Plasma 6, Wayland+X11). Mobile/web not planned; architecture does not preclude them |
+| Scope | **Desktop**: macOS 13+, Windows 10 22H2+/11, Linux (GNOME 45+, KDE Plasma 6, Wayland+X11), **and a web version** the daemon serves (M10, 2026-12-01). Mobile not planned |
 | Name | Product "dlm" until the user gives a brand; placeholder icon until assets arrive |
 
 State of the ecosystem (researched Oct 2026, to be re-verified in F0.3/F1.2 before pinning):
@@ -221,6 +221,17 @@ The dlm-extension browser extension (Chrome/Chromium and Firefox; plan: https://
 - [x] F9.2 Native-host upkeep (#114) *(needs P14.3 #139)* — Register the host for the chosen browsers using the built-in ids (Chrome `gfjgahdobbldpjiijaakihgmmjemdalg`, Firefox `dlm-extension@sabadia.github.io`); re-register on start when the launcher path is stale (app moved or reinstalled); remove on uninstall (Inno Setup uninstall step, nfpm postrm, cask uninstall).
 - [x] F9.3 Waiting-for-a-new-link banner (#115) *(needs P14.6 #142)* — A banner and a notification for a task in `awaiting_link` with "Open the page in your browser" (uses the stored page URL).
 - [x] F9.4 Setup row, docs and generated pairing client (#116) *(needs P14.1 #137)* — Setup dialog row "browser extension paired (n)" with a link to the extension download; regenerate the API client for the pairing and capture changes; user guide, README, threat-model and manual-test updates.
+
+### M10 Web app *(added 2026-12-01)*
+
+The app in a browser, served by the daemon it talks to (decisions: `docs/adr/0004-web-app.md`; the server side is `dlm-server` Phase 15). One entry point, `lib/main_web.dart`, over the same code; a username and password for other machines (this machine is let in without one), a bearer token still works for every other client.
+
+- [x] F10.1 (#174) Web build: compile for the browser — `lib/main_web.dart`, the `web/` runner and PWA files; `dart:ffi` and `win32_registry` behind conditional imports with stubs; `PlatformInfo` instead of `dart:io` `Platform`; preferences in `localStorage`, an in-memory logger and profile store
+- [x] F10.2 (#175) Web connection, sign-in and event stream *(needs P15.1–P15.3)* — `WebConnectionController` on the page's own origin (no token, no pinning, no CORS); `LoginScreen`; the daemon's `get-auth-session` decides whether to sign in silently, ask, or say the session ended; the event stream read with `fetch` (dio's browser adapter cannot stream); open dialogs close when the session ends
+- [x] F10.3 (#176) Web capabilities — one `PlatformCapabilities` provider hides engines, servers, tray, global shortcuts, updates, start at login and clipboard watching in the browser
+- [x] F10.4 (#177) Web features *(needs P15.4)* — "Download to this computer" (menu, details, per file of a torrent), `.torrent` drop, browser notifications (permission asked from the switch), installable PWA, no CDN (CanvasKit built in, the status bar's arrows vendored as a font)
+- [x] F10.5 (#178) Web access settings *(needs P15.2)* — Manage → Access → Web access: set, change and remove the password, sign out, list and end browser sessions (also from the desktop app)
+- [x] F10.6 (#179) Web packaging, CI, browser tests and docs — `tools/package_web.sh` (a release asset the daemon embeds, 6 MB), the `web` CI job running `apps/dlm_app/test_web` (Playwright, real daemon, real browser), ADR-004, threat model, README, user guide `web.md`
 
 **Delivery order**: M0 → P13.1/P13.11 (unblock client + supervisor) → M1 → F2.1–F2.3 + F3.1–F3.2 as a macOS vertical slice → Windows, GNOME skins → rest of M3/M4 (F5.1, F5.2, F5.3, F5.5, F5.10 and the in-app part of F5.7 are pulled ahead to finish F3.7/F4.11/F4.12) → P13.x as each screen needs them → M5 → M5b → KDE skin → M6 → M7 → beta → 1.0. Internal alpha after M3 on macOS/Windows/GNOME; public beta when KDE and M4–M6 are done.
 

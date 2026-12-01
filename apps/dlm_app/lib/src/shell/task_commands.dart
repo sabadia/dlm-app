@@ -7,6 +7,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../about/updates.dart';
+import '../platform/capabilities.dart';
+import '../platform/file_downloader.dart';
 import '../prefs/pref_providers.dart';
 import 'feedback.dart';
 import 'shell_state.dart';
@@ -423,6 +425,16 @@ List<DlmMenuEntry> taskMenuEntries(
             : l.action_resume,
         icon: const DlmIcon(DlmIconName.play),
         onPressed: () => resumeTasks(context, ref, ids),
+      ),
+    if (single &&
+        ref.read(platformCapabilitiesProvider).browserDownload &&
+        clicked.statusKind == TaskStatus.completed &&
+        (clicked.resource?.files?.length ?? 0) < 2)
+      DlmMenuItem(
+        label: l.web_download,
+        icon: const DlmIcon(DlmIconName.download),
+        onPressed: () =>
+            ref.read(fileDownloaderProvider).save(taskContentPath(clicked.id)),
       ),
     if (targets.any((t) => t.statusKind.isFinished))
       DlmMenuItem(

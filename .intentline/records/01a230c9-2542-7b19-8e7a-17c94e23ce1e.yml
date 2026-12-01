@@ -1,0 +1,38 @@
+schema_version: 1
+id: 01a230c9-2542-7b19-8e7a-17c94e23ce1e
+status: draft
+created_at: '2026-12-01T08:46:58Z'
+updated_at: '2026-12-01T08:46:58Z'
+affirmed_at: null
+affirmed_by: null
+author:
+  kind: agent
+  name: null
+  tool: claude-code
+goal: 'F10.1-F10.5 the web app: dlm app compiled for the browser (conditional imports for ffi/win32, PlatformInfo, PlatformCapabilities), same-origin connection with cookie sign-in, fetch-based event stream, browser file download, .torrent drop, notifications, installable PWA, Web access settings; no CDN, bearer-token clients unaffected'
+constraints: []
+rejected: []
+assumptions: []
+falsifier: ''
+evidence:
+- kind: test
+  ref: web_connection_test.dart
+  exit_code: null
+links:
+- path: apps/dlm_app/lib/main_web.dart
+  start_line: null
+  end_line: null
+- path: apps/dlm_app/lib/src/web/web_connection.dart
+  start_line: null
+  end_line: null
+- path: packages/dlm_api/lib/src/sse/fetch_sse_opener_web.dart
+  start_line: null
+  end_line: null
+- path: apps/dlm_app/lib/src/platform/capabilities.dart
+  start_line: null
+  end_line: null
+adr: null
+risks: []
+source:
+  kind: flags
+  ref: null

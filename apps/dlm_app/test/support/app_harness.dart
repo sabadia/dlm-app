@@ -552,6 +552,7 @@ Future<AppHarness> pumpApp(
   List<CookieInfo> cookies = const [],
   List<Override> overrides = const [],
   PreferencesStore? preferences,
+  ConnectionController Function()? connection,
 }) async {
   tester.view
     ..physicalSize = size
@@ -591,7 +592,9 @@ Future<AppHarness> pumpApp(
     overrides: [
       preferencesProvider.overrideWithValue(prefs),
       sessionProvider.overrideWithValue(session),
-      connectionProvider.overrideWith(() => ReadyConnection(session)),
+      connectionProvider.overrideWith(
+        connection ?? () => ReadyConnection(session),
+      ),
       taskRepositoryProvider.overrideWithValue(repo),
       if (!liveSync)
         syncEngineProvider.overrideWith(

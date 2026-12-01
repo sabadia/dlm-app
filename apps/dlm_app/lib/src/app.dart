@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 
 import 'package:dlm_l10n/dlm_l10n.dart';
 import 'package:dlm_platform/dlm_platform.dart';
@@ -15,6 +14,7 @@ import 'format/dlm_format.dart';
 import 'manage/manage_screen.dart';
 import 'platform/global_hotkey_binder.dart';
 import 'platform/integration_binder.dart';
+import 'platform/platform_info.dart';
 import 'prefs/pref_providers.dart';
 import 'routing/app_routes.dart';
 import 'screens/downloads_screen.dart';
@@ -54,7 +54,9 @@ final skinProvider = Provider<DlmSkin>(
   (ref) => pickSkin(
     ref.watch(skinOverrideProvider),
     defaultTargetPlatform,
-    desktops: (Platform.environment['XDG_CURRENT_DESKTOP'] ?? '').split(':'),
+    desktops: (platformInfo.environment['XDG_CURRENT_DESKTOP'] ?? '').split(
+      ':',
+    ),
   ),
 );
 

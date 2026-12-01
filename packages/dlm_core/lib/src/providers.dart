@@ -21,6 +21,7 @@ import 'tasks/task_list.dart';
 import 'tasks/task_log.dart';
 import 'tasks/task_repository.dart';
 import 'tasks/task_store.dart';
+import 'tasks/web_access_repository.dart';
 
 /// The connection to the daemon. The app overrides this once a profile is
 /// connected; everything below is built from it.
@@ -229,6 +230,11 @@ final statsProvider = FutureProvider<StatsBody>(
 /// The daemon's own configuration, log, tokens and native host.
 final daemonRepositoryProvider = Provider<DaemonRepository>(
   (ref) => ApiDaemonRepository(ref.watch(apiProvider)),
+);
+
+/// Who may use the web UI: the password and the signed-in browsers.
+final webAccessRepositoryProvider = Provider<WebAccessRepository>(
+  (ref) => ApiWebAccessRepository(ref.watch(apiProvider)),
 );
 
 /// Traffic over time and the cleanup of old downloads.

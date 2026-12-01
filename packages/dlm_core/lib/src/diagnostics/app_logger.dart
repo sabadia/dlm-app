@@ -33,10 +33,29 @@ class AppLogger {
     this.memoryLines = 500,
     this.level = LogLevel.info,
     DateTime Function() now = DateTime.now,
-  }) : _now = now;
+  }) : sink = null,
+       _now = now;
 
-  /// Where the files are.
-  final Directory directory;
+  /// A logger that writes no files: it keeps the last lines in memory and hands
+  /// every line to [sink] when given. The web app has no file system; its sink
+  /// is the browser console.
+  AppLogger.inMemory({
+    required this.redactor,
+    this.memoryLines = 500,
+    this.level = LogLevel.info,
+    this.sink,
+    DateTime Function() now = DateTime.now,
+  }) : directory = null,
+       fileName = 'dlm-app.log',
+       maxFileBytes = 0,
+       maxFiles = 1,
+       _now = now;
+
+  /// Where the files are; null for a logger that keeps nothing on disk.
+  final Directory? directory;
+
+  /// Receives every (redacted) line of a logger without files.
+  final void Function(String line)? sink;
 
   /// Removes secrets from every line.
   final Redactor redactor;
@@ -59,7 +78,8 @@ class AppLogger {
   final DateTime Function() _now;
   final _recent = Queue<String>();
 
-  File get _file => File('${directory.path}${Platform.pathSeparator}$fileName');
+  File get _file =>
+      File('${directory!.path}${Platform.pathSeparator}$fileName');
 
   /// The last lines, oldest first.
   List<String> get recent => List.unmodifiable(_recent);
@@ -98,8 +118,12 @@ class AppLogger {
       log(LogLevel.error, message, error: error, stack: stack);
 
   void _append(String line) {
+    if (directory == null) {
+      sink?.call(line);
+      return;
+    }
     try {
-      directory.createSync(recursive: true);
+      directory!.createSync(recursive: true);
       final file = _file;
       if (file.existsSync() && file.lengthSync() > maxFileBytes) _rotate();
       file.writeAsStringSync('$line\n', mode: FileMode.append);
@@ -119,11 +143,13 @@ class AppLogger {
   }
 
   /// The log files, newest first.
-  List<File> files() => [
-    for (final f in [
-      _file,
-      for (var i = 1; i < maxFiles; i++) File('${_file.path}.$i'),
-    ])
-      if (f.existsSync()) f,
-  ];
+  List<File> files() => directory == null
+      ? const []
+      : [
+          for (final f in [
+            _file,
+            for (var i = 1; i < maxFiles; i++) File('${_file.path}.$i'),
+          ])
+            if (f.existsSync()) f,
+        ];
 }

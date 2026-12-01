@@ -1,7 +1,9 @@
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+
+import 'awake_lock_windows_stub.dart'
+    if (dart.library.ffi) 'awake_lock_windows.dart';
 
 /// Keeps the computer from sleeping while downloads are running, and lets it
 /// sleep again when they are not.
@@ -46,7 +48,7 @@ class PlatformAwakeLock implements AwakeLock {
       return;
     }
     if (Platform.isWindows) {
-      _keepWindowsAwake(awake);
+      keepWindowsAwake(awake);
       return;
     }
     await _keepLinuxAwake(awake);
@@ -74,20 +76,4 @@ class PlatformAwakeLock implements AwakeLock {
       _inhibit = null;
     }
   }
-}
-
-int Function(int)? _windowsExecutionState;
-
-/// `ES_CONTINUOUS`. Clearing the other flags still needs this one.
-const int _esContinuous = 0x80000000;
-
-/// `ES_SYSTEM_REQUIRED`: the system stays awake. The display may sleep.
-const int _esSystemRequired = 0x00000001;
-
-void _keepWindowsAwake(bool awake) {
-  final set = _windowsExecutionState ??= DynamicLibrary.open('kernel32.dll')
-      .lookupFunction<Uint32 Function(Uint32), int Function(int)>(
-        'SetThreadExecutionState',
-      );
-  set(awake ? _esContinuous | _esSystemRequired : _esContinuous);
 }

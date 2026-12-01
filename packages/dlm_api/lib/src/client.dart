@@ -157,7 +157,12 @@ class DlmApi {
         baseUrl: e.baseUrl,
         connectTimeout: e.connectTimeout,
         receiveTimeout: e.receiveTimeout,
-        headers: {'User-Agent': e.userAgent, 'Accept': 'application/json'},
+        headers: {
+          // A browser forbids setting it (and logs an error each time), so the
+          // web app leaves it empty.
+          if (e.userAgent.isNotEmpty) 'User-Agent': e.userAgent,
+          'Accept': 'application/json',
+        },
         // The daemon's list parameters (status, ...) are comma-separated; the
         // default repeats the name, and the daemon used to read only the first
         // value, so Queued and Active sections lost tasks.

@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../format/dlm_format.dart';
+import '../platform/capabilities.dart';
+import '../platform/file_downloader.dart';
 import '../shell/copyable.dart';
 
 /// Status, progress, destination, times and the last error of one download.
@@ -61,6 +63,22 @@ class OverviewTab extends ConsumerWidget {
               icon: const DlmIcon(DlmIconName.copy),
               onPressed: () =>
                   copyText(context, ref, '${error.message} (${error.code})'),
+            ),
+          ),
+          SizedBox(height: theme.metrics.spacing.md),
+        ],
+        if (finished &&
+            ref.watch(platformCapabilitiesProvider).browserDownload &&
+            (task.resource?.files?.length ?? 0) < 2) ...[
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: DlmButton(
+              label: l.web_download,
+              icon: const DlmIcon(DlmIconName.download),
+              variant: DlmButtonVariant.primary,
+              onPressed: () => ref
+                  .read(fileDownloaderProvider)
+                  .save(taskContentPath(task.id)),
             ),
           ),
           SizedBox(height: theme.metrics.spacing.md),

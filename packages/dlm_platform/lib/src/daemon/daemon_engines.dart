@@ -1,9 +1,10 @@
 import 'dart:convert';
-import 'dart:ffi' show Abi;
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+
+import 'abi_stub.dart' if (dart.library.ffi) 'abi_ffi.dart';
 
 /// A daemon build installed by the app, beside the one that ships with it.
 class InstalledEngine {
@@ -124,7 +125,7 @@ class DaemonEngines {
   };
 
   static String _detectArch() {
-    final abi = Abi.current().toString();
+    final abi = currentAbi();
     return abi.endsWith('arm64') || abi.endsWith('arm64_ios')
         ? 'arm64'
         : 'amd64';

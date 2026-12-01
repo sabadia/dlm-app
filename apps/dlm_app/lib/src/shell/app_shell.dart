@@ -507,10 +507,13 @@ class _AppShellState extends ConsumerState<AppShell> {
             controller: ref.watch(toastControllerProvider),
             child: PlatformMenuBar(
               menus: platformMenuItems(menus, mac: isMac),
-              child: DropZone(
+              child: ref.watch(dropZoneBuilderProvider)(
                 highlight: theme.colors.accent,
                 onDrop: (paths) => unawaited(() async {
-                  final open = await openFromDrop(paths);
+                  final open = await openFromDrop(
+                    paths,
+                    read: ref.read(droppedListReaderProvider),
+                  );
                   if (!context.mounted) return;
                   if (open.isEmpty) {
                     showNotice(context, ref, l.drop_nothing);

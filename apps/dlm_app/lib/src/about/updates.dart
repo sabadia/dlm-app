@@ -8,6 +8,7 @@ import 'package:dlm_ui_kit/dlm_ui_kit.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../platform/platform_info.dart';
 import '../prefs/pref_providers.dart';
 import 'diagnostics_providers.dart';
 
@@ -120,7 +121,7 @@ bool installedWithHomebrew({
   Map<String, String>? environment,
   bool Function(String path)? exists,
 }) {
-  final env = environment ?? Platform.environment;
+  final env = environment ?? platformInfo.environment;
   bool present(String path) =>
       exists != null ? exists(path) : Directory(path).existsSync();
   final prefixes = {?env['HOMEBREW_PREFIX'], '/opt/homebrew', '/usr/local'};
@@ -129,7 +130,7 @@ bool installedWithHomebrew({
 
 /// Whether updates belong to Homebrew. Tests substitute their own.
 final homebrewInstallProvider = Provider<bool>(
-  (ref) => Platform.isMacOS && installedWithHomebrew(),
+  (ref) => platformInfo.isMacOS && installedWithHomebrew(),
 );
 
 /// Reads the published releases. Tests substitute their own.
@@ -251,7 +252,7 @@ class _UpdateSectionState extends ConsumerState<UpdateSection> {
             onPressed: _busy ? null : () => unawaited(_check()),
           ),
         ),
-        if (_offer != null && Platform.isLinux && _offer!.page.isNotEmpty)
+        if (_offer != null && platformInfo.isLinux && _offer!.page.isNotEmpty)
           DlmFormRow(
             label: l.ab_open_release,
             control: DlmButton(
@@ -267,9 +268,9 @@ class _UpdateSectionState extends ConsumerState<UpdateSection> {
 /// Opens a release page. Linux uses this; the other systems install through
 /// their updater once packaging exists.
 Future<void> openReleasePage(String url) async {
-  if (Platform.isMacOS) {
+  if (platformInfo.isMacOS) {
     await Process.run('open', [url]);
-  } else if (Platform.isWindows) {
+  } else if (platformInfo.isWindows) {
     await Process.run('cmd', ['/c', 'start', '', url]);
   } else {
     await Process.run('xdg-open', [url]);

@@ -59,6 +59,39 @@ class TokenRejectedStatus extends ConnectionStatus {
   const TokenRejectedStatus(super.profile);
 }
 
+/// Why a sign-in to the web UI did not work.
+enum WebLoginFailure {
+  /// The username or password is wrong.
+  wrongCredentials,
+
+  /// Too many wrong attempts from this address: wait.
+  throttled,
+
+  /// Something else went wrong (the server could not be reached, ...).
+  failed,
+}
+
+/// The web UI must sign in with a username and password before it can talk to
+/// the server it was loaded from.
+class LoginRequiredStatus extends ConnectionStatus {
+  /// Creates the status.
+  const LoginRequiredStatus(
+    super.profile, {
+    this.sessionEnded = false,
+    this.failure,
+    this.reason,
+  });
+
+  /// The user was signed in and the session ended (expired or revoked).
+  final bool sessionEnded;
+
+  /// What went wrong with the last attempt, if there was one.
+  final WebLoginFailure? failure;
+
+  /// Free text for [WebLoginFailure.failed].
+  final String? reason;
+}
+
 /// The daemon could not be started or reached.
 class ConnectionFailedStatus extends ConnectionStatus {
   /// Creates the status.
@@ -282,6 +315,15 @@ class ConnectionController extends Notifier<ConnectionStatus> {
     _session = null;
     state = TokenRejectedStatus(profile);
   }
+
+  /// Signs in to the web UI's server with a username and password. Only the
+  /// web build can: the desktop app talks to its daemon with a token.
+  Future<void> signIn(String username, String password) =>
+      throw UnsupportedError('only the web app signs in with a password');
+
+  /// Ends the browser session of the web UI.
+  Future<void> signOut() =>
+      throw UnsupportedError('only the web app has a browser session');
 
   /// Pins [certificate] for the active (remote) profile and connects.
   Future<void> trust(PresentedCertificate certificate) async {

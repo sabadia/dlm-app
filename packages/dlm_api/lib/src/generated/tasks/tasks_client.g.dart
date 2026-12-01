@@ -705,6 +705,35 @@ class _TasksClient implements TasksClient {
   }
 
   @override
+  Stream<String> downloadTaskFile({required String id, int? file = -1}) async* {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'file': file};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<String>(
+      Options(
+            method: 'GET',
+            headers: _headers,
+            extra: _extra,
+            responseType: ResponseType.stream,
+          )
+          .compose(
+            _dio.options,
+            '/v1/tasks/${id}/content',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = _dio.fetch<ResponseBody>(_options);
+    final _value = _result.asStream().asyncExpand(
+      (response) => utf8.decoder.bind(response.data!.stream),
+    );
+    yield* _value;
+  }
+
+  @override
   Future<Task> updateTaskFiles({
     required String id,
     required SetTaskFilesBody body,
