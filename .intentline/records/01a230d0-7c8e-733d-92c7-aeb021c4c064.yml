@@ -1,0 +1,29 @@
+schema_version: 1
+id: 01a230d0-7c8e-733d-92c7-aeb021c4c064
+status: draft
+created_at: '2026-12-01T08:54:59Z'
+updated_at: '2026-12-01T08:54:59Z'
+affirmed_at: null
+affirmed_by: null
+author:
+  kind: agent
+  name: null
+  tool: claude-code
+goal: Pin the API client to the released dlm-server v0.9.0 spec (verified against the release asset digest) and bundle that daemon, now that the web version's server side is released
+constraints: []
+rejected: []
+assumptions: []
+falsifier: ''
+evidence: []
+links:
+- path: packages/dlm_api/spec/PINNED.md
+  start_line: null
+  end_line: null
+- path: packaging/daemon-version
+  start_line: null
+  end_line: null
+adr: null
+risks: []
+source:
+  kind: flags
+  ref: null

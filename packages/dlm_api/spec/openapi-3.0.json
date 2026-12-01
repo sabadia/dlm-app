@@ -1981,7 +1981,7 @@
             "$ref": "#/components/schemas/LimitsChangedData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -2055,7 +2055,7 @@
             "type": "string"
           },
           "bootId": {
-            "description": "Identifies this daemon process; record ids restart with it. Stream ids are <bootId>-<id>.",
+            "description": "Identifies this daemon process; record ids restart with it. Stream ids are \u003cbootId\u003e-\u003cid\u003e.",
             "type": "string"
           },
           "hasMore": {
@@ -2557,7 +2557,7 @@
             "$ref": "#/components/schemas/PairingRequestedData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -2622,7 +2622,7 @@
             "$ref": "#/components/schemas/PairingResolvedData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3054,7 +3054,7 @@
             "$ref": "#/components/schemas/ActionCancelledData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3117,7 +3117,7 @@
             "$ref": "#/components/schemas/QueueCompletedData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3158,7 +3158,7 @@
             "$ref": "#/components/schemas/Queue"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3199,7 +3199,7 @@
             "$ref": "#/components/schemas/Queue"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3282,7 +3282,7 @@
             "$ref": "#/components/schemas/Queue"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3360,7 +3360,7 @@
             "$ref": "#/components/schemas/QuotaData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3401,7 +3401,7 @@
             "$ref": "#/components/schemas/QuotaData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -3901,7 +3901,7 @@
             "$ref": "#/components/schemas/ResourceChangedData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -4449,7 +4449,7 @@
             "$ref": "#/components/schemas/Settings"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5065,7 +5065,7 @@
             "$ref": "#/components/schemas/SpeedData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5203,7 +5203,7 @@
             "$ref": "#/components/schemas/Task"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5244,7 +5244,7 @@
             "$ref": "#/components/schemas/Task"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5346,7 +5346,7 @@
             "$ref": "#/components/schemas/ProgressData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5387,7 +5387,7 @@
             "$ref": "#/components/schemas/RefreshAttempt"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5428,7 +5428,7 @@
             "$ref": "#/components/schemas/RefreshRequestedData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5571,7 +5571,7 @@
             "$ref": "#/components/schemas/StatusData"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -5612,7 +5612,7 @@
             "$ref": "#/components/schemas/Task"
           },
           "id": {
-            "description": "Bus sequence number; the SSE id is <bootID>-<id>.",
+            "description": "Bus sequence number; the SSE id is \u003cbootID\u003e-\u003cid\u003e.",
             "format": "int64",
             "type": "integer"
           },
@@ -9293,7 +9293,7 @@
     },
     "/v1/events": {
       "get": {
-        "description": "Streams events as Server-Sent Events (text/event-stream).\n\nEach event is sent as:\n\n    id: <bootID>-<seq>\n    event: <type>            (e.g. task.progress, task.status)\n    data: <JSON event>\n\nThe id combines a token identifying the daemon process with the bus sequence\nnumber, so a reconnecting client's Last-Event-ID is only honoured by the same\ndaemon process. On reconnect with Last-Event-ID the missed events are replayed\nbefore live events. A `reset` event (data `{\"reason\": \"restart\"|\"gap\"|\"overflow\"}`)\ntells the client it missed events and must refetch the state it mirrors:\n\"restart\" when the Last-Event-ID belongs to another daemon process, \"gap\" when\nthe replay is incomplete, \"overflow\" when the client read too slowly.\nA \": ping\" comment is sent periodically to keep proxies from closing the\nconnection.",
+        "description": "Streams events as Server-Sent Events (text/event-stream).\n\nEach event is sent as:\n\n    id: \u003cbootID\u003e-\u003cseq\u003e\n    event: \u003ctype\u003e            (e.g. task.progress, task.status)\n    data: \u003cJSON event\u003e\n\nThe id combines a token identifying the daemon process with the bus sequence\nnumber, so a reconnecting client's Last-Event-ID is only honoured by the same\ndaemon process. On reconnect with Last-Event-ID the missed events are replayed\nbefore live events. A `reset` event (data `{\"reason\": \"restart\"|\"gap\"|\"overflow\"}`)\ntells the client it missed events and must refetch the state it mirrors:\n\"restart\" when the Last-Event-ID belongs to another daemon process, \"gap\" when\nthe replay is incomplete, \"overflow\" when the client read too slowly.\nA \": ping\" comment is sent periodically to keep proxies from closing the\nconnection.",
         "operationId": "stream-events",
         "parameters": [
           {
@@ -9341,11 +9341,11 @@
             }
           },
           {
-            "description": "ID of the last event the client received (\"<bootID>-<seq>\"). Missed events are replayed; if that is impossible a reset event is sent first.",
+            "description": "ID of the last event the client received (\"\u003cbootID\u003e-\u003cseq\u003e\"). Missed events are replayed; if that is impossible a reset event is sent first.",
             "in": "header",
             "name": "Last-Event-ID",
             "schema": {
-              "description": "ID of the last event the client received (\"<bootID>-<seq>\"). Missed events are replayed; if that is impossible a reset event is sent first.",
+              "description": "ID of the last event the client received (\"\u003cbootID\u003e-\u003cseq\u003e\"). Missed events are replayed; if that is impossible a reset event is sent first.",
               "type": "string"
             }
           }
@@ -9916,7 +9916,7 @@
     },
     "/v1/logs/stream": {
       "get": {
-        "description": "Streams log records as Server-Sent Events: event name log, data a LogRecord, id <bootId>-<id>. With Last-Event-ID (or lastEventId) the records after it that are still kept are sent first; when some were already dropped a reset event with reason gap comes first, and one with reason overflow when the client reads too slowly. get-logs answers the id to start from (lastId).",
+        "description": "Streams log records as Server-Sent Events: event name log, data a LogRecord, id \u003cbootId\u003e-\u003cid\u003e. With Last-Event-ID (or lastEventId) the records after it that are still kept are sent first; when some were already dropped a reset event with reason gap comes first, and one with reason overflow when the client reads too slowly. get-logs answers the id to start from (lastId).",
         "operationId": "stream-logs",
         "parameters": [
           {
@@ -9956,11 +9956,11 @@
             }
           },
           {
-            "description": "<bootId>-<id> of the last record the client received: later records are sent first. An id of another daemon process is ignored (the stream starts at the next record).",
+            "description": "\u003cbootId\u003e-\u003cid\u003e of the last record the client received: later records are sent first. An id of another daemon process is ignored (the stream starts at the next record).",
             "in": "header",
             "name": "Last-Event-ID",
             "schema": {
-              "description": "<bootId>-<id> of the last record the client received: later records are sent first. An id of another daemon process is ignored (the stream starts at the next record).",
+              "description": "\u003cbootId\u003e-\u003cid\u003e of the last record the client received: later records are sent first. An id of another daemon process is ignored (the stream starts at the next record).",
               "type": "string"
             }
           }
@@ -11740,7 +11740,7 @@
     },
     "/v1/queues/{id}/settings/effective": {
       "get": {
-        "description": "Resolves Defaults \u2295 Global \u2295 Queue and reports the level each value comes from.",
+        "description": "Resolves Defaults ⊕ Global ⊕ Queue and reports the level each value comes from.",
         "operationId": "get-queue-effective-settings",
         "parameters": [
           {
@@ -15479,7 +15479,7 @@
     },
     "/v1/tasks/{id}/settings/effective": {
       "get": {
-        "description": "Resolves Defaults \u2295 Global \u2295 Queue \u2295 Task and reports the level each value comes from.",
+        "description": "Resolves Defaults ⊕ Global ⊕ Queue ⊕ Task and reports the level each value comes from.",
         "operationId": "get-task-effective-settings",
         "parameters": [
           {
