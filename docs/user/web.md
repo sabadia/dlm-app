@@ -48,6 +48,7 @@ After five wrong attempts from one computer, the next ones have to wait a little
 | Adding a `.torrent` | Drop the file on the page, or **Add downloads → Torrent file…** |
 | Notifications | The browser's own. Switch them on in **Manage → Preferences**; the browser asks once, and you can change it in its site settings. They show while the page is open, also in a background tab. |
 | Install it as an app | Use the browser's *Install* option (Chrome, Edge). |
+| Screen size | The layout is the desktop app's. It fits a tablet or a laptop window (about 800 pixels wide and up); on a phone it is cramped. |
 | Not there | The tray icon, global shortcuts, starting with the computer, updating the app, watching the clipboard, switching between servers and the server's engines: they belong to the desktop app. |
 
 Text in scripts other than Latin letters (for example Chinese file names) shows as empty boxes in the

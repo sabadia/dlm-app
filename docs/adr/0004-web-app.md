@@ -59,6 +59,10 @@ is asked from the switch in Preferences, because a browser only lets a click ask
 the build never loads (the WebAssembly renderer's CanvasKit variants and debug symbols), which is
 about 24 MB of the 42 MB build.
 
+**Desktop layout only.** The web app is the desktop UI in a browser window. It was checked at 820 px
+(no overflow) and 420 px (usable but cramped: the sidebar and the list compete). A phone layout is a
+design task of its own, not a port, and is not part of this decision.
+
 ## Consequences
 
 - A change that touches a provider the web entry point overrides needs a look at `main_web.dart`.
