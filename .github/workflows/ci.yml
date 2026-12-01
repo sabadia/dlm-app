@@ -114,7 +114,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       # The daemon release the app is built against (packages/dlm_api/spec/PINNED.md).
-      DLM_VERSION: v0.7.6
+      DLM_VERSION: v0.9.0
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -136,6 +136,49 @@ jobs:
         env:
           DLM_DAEMON: ${{ steps.daemon.outputs.bin }}
         run: flutter test test_e2e --tags e2e
+
+  web:
+    name: web app (build and browser tests)
+    needs: [analyze]
+    runs-on: ubuntu-latest
+    env:
+      # The daemon release the web app is tested against: it serves the UI and
+      # does the sign-in, so v0.9.0 or later.
+      DLM_VERSION: v0.9.0
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-flutter
+      - name: Build and pack the web app (what a release hands the daemon)
+        run: bash tools/package_web.sh 0.0.0-ci dist
+      - name: Fetch the daemon (checksum verified)
+        id: daemon
+        run: |
+          bin="$(bash tools/fetch_daemon.sh "$DLM_VERSION" "$RUNNER_TEMP/dlm")"
+          echo "bin=$bin" >> "$GITHUB_OUTPUT"
+      - name: Unpack the app where the daemon serves it from
+        run: |
+          mkdir -p "$RUNNER_TEMP/web"
+          tar -xzf dist/dlm-web-v0.0.0-ci.tar.gz -C "$RUNNER_TEMP/web"
+      - name: The web app in a real browser, against the real daemon
+        working-directory: apps/dlm_app/test_web
+        env:
+          DLM: ${{ steps.daemon.outputs.bin }}
+          WEB_DIR: ${{ runner.temp }}/web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Keep the failures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-failures
+          path: apps/dlm_app/test_web/test-results
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web-app
+          path: dist/*
 
   licenses:
     name: licences and SBOM

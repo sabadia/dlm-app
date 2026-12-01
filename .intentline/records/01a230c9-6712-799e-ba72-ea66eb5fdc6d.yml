@@ -1,0 +1,38 @@
+schema_version: 1
+id: 01a230c9-6712-799e-ba72-ea66eb5fdc6d
+status: draft
+created_at: '2026-12-01T08:47:15Z'
+updated_at: '2026-12-01T08:47:15Z'
+affirmed_at: null
+affirmed_by: null
+author:
+  kind: agent
+  name: null
+  tool: claude-code
+goal: 'F10.6 package the web app as a release asset the daemon embeds (pruned of unused CanvasKit variants), run it in a real browser against a real daemon in CI (Playwright), and document the web version: ADR-004, threat model, README, user guide'
+constraints: []
+rejected: []
+assumptions: []
+falsifier: ''
+evidence:
+- kind: test
+  ref: apps/dlm_app/test_web/tests/web.spec.mjs
+  exit_code: null
+links:
+- path: tools/package_web.sh
+  start_line: null
+  end_line: null
+- path: apps/dlm_app/test_web/tests/web.spec.mjs
+  start_line: null
+  end_line: null
+- path: .github/workflows/ci.yml
+  start_line: null
+  end_line: null
+- path: docs/adr/0004-web-app.md
+  start_line: null
+  end_line: null
+adr: null
+risks: []
+source:
+  kind: flags
+  ref: null

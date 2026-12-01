@@ -211,6 +211,31 @@ One app, four looks. Each one follows its desktop's own style.
 
 ---
 
+## DLM in your browser
+
+The same app also runs in a web browser, served by the [`dlm`](https://github.com/sabadia/dlm-server) daemon
+itself, so you can reach a daemon on a NAS or a server from any device with nothing to install there.
+
+```sh
+dlm serve &            # the daemon (it serves the web app at its own address)
+dlm web url            # http://127.0.0.1:17171/
+```
+
+On the machine the daemon runs on it opens straight away. To use it from other machines, give it a password
+(`dlm web password set`, or **Manage → Access → Web access** in the desktop app) and let the daemon listen
+beyond that machine with TLS (see the daemon's README); until a password is set, other machines are shown
+a page saying how. Programs that use an API token are not affected either way.
+
+What is different from the desktop app: a finished file is saved through your browser
+(**Download to this computer**), a `.torrent` file can be dropped on the page, notifications come from the
+browser (switch them on in Preferences), and it can be installed as an app from the browser's menu. What the
+browser cannot do is left out: the tray, global shortcuts, starting with the computer, updating itself and
+switching between servers. The page talks only to the daemon that served it and loads nothing from the
+internet; text in scripts outside Latin letters and the symbols the interface itself uses (for example Chinese
+file names) shows as empty boxes there, as the desktop app does not.
+
+---
+
 ## Questions
 
 **Where are my downloads saved?** In the folder you chose on first start. Change it any time in Settings, or
@@ -268,8 +293,17 @@ dart run dlm_tools:check_imports
 dart run dlm_tools:test_all --exclude-tags golden
 ```
 
+The web app is the same code with its own entry point:
+
+```sh
+cd apps/dlm_app
+flutter build web -t lib/main_web.dart --release --no-web-resources-cdn --pwa-strategy=none
+dlm serve --address 127.0.0.1:17171    # with DLM_SERVER_WEB_DIR=build/web in the environment
+(cd test_web && npm ci && DLM=$(which dlm) npx playwright test)    # real daemon, real browser
 ```
-apps/dlm_app/      the Flutter app and its platform runners
+
+```
+apps/dlm_app/      the Flutter app, its platform runners and the web app (lib/main_web.dart, web/, test_web/)
 apps/dlm_gallery/  every UI component in every skin, for development
 packages/          dlm_api, dlm_core, dlm_ui_kit, dlm_skin_*, dlm_platform, dlm_l10n
 tools/             checks and release scripts

@@ -2,3 +2,6 @@ Copyright 2026 sabadia
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Third-party dependencies retain their own licenses.
+
+The web app bundles the font Noto Sans Symbols (copyright The Noto Project
+Authors), used under the SIL Open Font License 1.1: apps/dlm_app/web/fonts/.

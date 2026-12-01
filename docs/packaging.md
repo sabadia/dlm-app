@@ -76,3 +76,18 @@ are the starting point for those submissions. MSIX needs a signing certificate a
 - **Not done:** Sparkle 2 (in-app install on macOS) and per-channel appcast feeds. They need an
   EdDSA key pair that you create and keep (the public key goes in the app, the private key in a
   secret) and a notarised build to test against, so they stay open under F7.1/F7.5.
+
+## Web app
+
+`tools/package_web.sh <version> [outdir]` builds the web app (`flutter build web -t lib/main_web.dart`,
+no CDN, no service worker) and packs it as `dlm-web-v<version>.tar.gz` with a `.sha256`. The archive
+holds the build at its top level and leaves out what the build never loads (the WebAssembly
+renderer's CanvasKit and the debug symbols), so a daemon that embeds it grows by about 18 MB, not
+42. It is a release asset like the installers; `dlm-server` pins a release in its
+`packaging/web-version`, downloads this archive with its checksum, and serves the app from the
+binary at `/`. To ship a new web app: release this repository, then pin its tag there and release the
+daemon.
+
+`apps/dlm_app/test_web` drives the build in a real browser against a real daemon (`DLM=<dlm>`,
+`WEB_DIR=<unpacked archive or build/web>`, `npm ci && npx playwright test`); CI runs it on every
+change.

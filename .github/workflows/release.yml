@@ -132,10 +132,28 @@ jobs:
           name: linux
           path: dist/*
 
+  web:
+    name: package (web app)
+    needs: version
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-flutter
+      # dlm-server's release downloads this archive (tools/fetch_web.sh) and
+      # embeds it in the daemon, which then serves the web app itself.
+      - name: Package
+        run: bash tools/package_web.sh "${{ needs.version.outputs.version }}" dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: dist/*
+
   release:
     name: publish the release
     if: needs.version.outputs.publish == 'true'
-    needs: [version, macos, windows, linux]
+    needs: [version, macos, windows, linux, web]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -160,6 +178,7 @@ jobs:
         with:
           subject-path: |
             dist/DLM_*
+            dist/dlm-web-*
             !dist/*.sha256
       - name: Publish the GitHub release
         env:
