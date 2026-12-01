@@ -114,7 +114,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       # The daemon release the app is built against (packages/dlm_api/spec/PINNED.md).
-      DLM_VERSION: v0.9.0
+      DLM_VERSION: v0.9.1
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -144,7 +144,7 @@ jobs:
     env:
       # The daemon release the web app is tested against: it serves the UI and
       # does the sign-in, so v0.9.0 or later.
-      DLM_VERSION: v0.9.0
+      DLM_VERSION: v0.9.1
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
