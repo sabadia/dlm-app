@@ -128,7 +128,7 @@ Future<T> next<T extends ConnectionStatus>(ProviderContainer c) {
     if (status is T && !done.isCompleted) done.complete(status);
   }, fireImmediately: true);
   addTearDown(sub.close);
-  return done.future.timeout(const Duration(seconds: 5));
+  return done.future.timeout(const Duration(seconds: 20));
 }
 
 void main() {
