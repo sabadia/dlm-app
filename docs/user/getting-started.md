@@ -2,7 +2,15 @@
 
 ## Install
 
-Download the file for your system from the
+The quickest way is the installer, which also updates and removes DLM later
+([all options](https://github.com/sabadia/dlm-server/blob/main/docs/INSTALL.md)):
+
+```
+curl -fsSL https://raw.githubusercontent.com/sabadia/dlm-server/main/scripts/install.sh | sh -s -- install app    # macOS, Linux
+irm https://raw.githubusercontent.com/sabadia/dlm-server/main/scripts/install.ps1 | iex                            # Windows
+```
+
+Or download the file for your system from the
 [releases page](https://github.com/sabadia/dlm-app/releases), or on macOS use Homebrew:
 
 ```
