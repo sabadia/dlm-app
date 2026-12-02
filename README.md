@@ -44,6 +44,16 @@ Pick your system. It takes about a minute.
 | 🪟 **Windows** | Download the **`…_setup.exe`** from the [latest release](https://github.com/sabadia/dlm-app/releases/latest). It installs just for you; no administrator needed. Prefer no installer? Use the portable **`.zip`**. |
 | 🐧 **Linux** | Download the **`.deb`**, **`.rpm`** or **`.tar.gz`** from the [latest release](https://github.com/sabadia/dlm-app/releases/latest). |
 
+**Prefer one command?** The installer sets up (and later updates or removes) the app, the command-line
+tool and the browser extension for you, and checks every download:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sabadia/dlm-server/main/scripts/install.sh | sh -s -- install app   # macOS, Linux
+irm https://raw.githubusercontent.com/sabadia/dlm-server/main/scripts/install.ps1 | iex                           # Windows: opens a menu
+```
+
+More options in the [install guide](https://github.com/sabadia/dlm-server/blob/main/docs/INSTALL.md).
+
 Every file comes with a checksum (and `SHA256SUMS` lists them all) so you can check your download.
 
 > **Good to know: the app is not signed yet.** That is why your computer is a little suspicious of it
